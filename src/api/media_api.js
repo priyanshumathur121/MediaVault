@@ -12,8 +12,6 @@ export async function fetchPhotos(query,page=1,per_page=20){
      })
      console.log(res.data.results)
      return res
-
-
 }
 
 export async function fetchVideos(query,page=1,per_page=20){
@@ -28,7 +26,6 @@ export async function fetchVideos(query,page=1,per_page=20){
      })
      console.log(res.data.hits)
      return res
-
 }
 
 export async function fetchGIF(query,page=1,per_page=20){
@@ -36,7 +33,7 @@ export async function fetchGIF(query,page=1,per_page=20){
          params:{
                 api_key:GIPHY_KEY,
                 q:query,
-              offset:(page-1),
+              offset:(page-1)*per_page,
                 limit:per_page
               
            } 
@@ -44,7 +41,4 @@ export async function fetchGIF(query,page=1,per_page=20){
      })
      console.log(res.data.data)
      return res
-
-
 }
-

@@ -24,6 +24,10 @@ reducers:{
         state.loading=false;
         state.results=actions.payload;
     },
+    appendResults(state,actions){
+        state.loading=false;
+        state.results=[...state.results,...actions.payload];
+    },
     setError(state,actions){
         state.error=actions.payload;
         state.loading=false;
@@ -35,5 +39,5 @@ reducers:{
 
 })
 
-export const {setError,clearResults,setLoading,setQuery,setactiveTab,setresults} = searchSlice.actions
+export const {setError,clearResults,setLoading,setQuery,setactiveTab,setresults,appendResults} = searchSlice.actions
 export default searchSlice.reducer
